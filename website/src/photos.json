@@ -1,0 +1,308 @@
+[
+ {
+  "category": "hero",
+  "local": "assets/img/team/team-02",
+  "alt": "The MAXIMUS team in matching gold and black outfits",
+  "orientation": "landscape"
+ },
+ {
+  "category": "hero",
+  "local": "assets/img/team/team-03",
+  "alt": "The MAXIMUS community gathered outdoors in maroon and white",
+  "orientation": "landscape"
+ },
+ {
+  "category": "hero",
+  "local": "assets/img/team/team-01",
+  "alt": "Five MAXIMUS members in matching outfits",
+  "orientation": "portrait"
+ },
+ {
+  "category": "community",
+  "local": "assets/img/team/team-12",
+  "alt": "MAXIMUS members celebrating together at an event",
+  "orientation": "landscape"
+ },
+ {
+  "category": "community",
+  "local": "assets/img/team/team-03",
+  "alt": "The MAXIMUS community gathered outdoors",
+  "orientation": "landscape"
+ },
+ {
+  "category": "community",
+  "local": "assets/img/team/hangout-28",
+  "alt": "Two MAXIMUS members smiling at the team hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "community",
+  "local": "assets/img/team/team-26",
+  "alt": "MAXIMUS members posing together outdoors",
+  "orientation": "portrait"
+ },
+ {
+  "category": "community",
+  "local": "assets/img/team/team-02",
+  "alt": "The MAXIMUS team in matching outfits",
+  "orientation": "landscape"
+ },
+ {
+  "category": "team",
+  "local": "assets/img/team/team-22",
+  "alt": "MAXIMUS team members together at an indoor event",
+  "orientation": "portrait"
+ },
+ {
+  "category": "team",
+  "local": "assets/img/team/team-25",
+  "alt": "MAXIMUS members outside a venue",
+  "orientation": "portrait"
+ },
+ {
+  "category": "team",
+  "local": "assets/img/team/team-18",
+  "alt": "MAXIMUS members at a formal gathering",
+  "orientation": "landscape"
+ },
+ {
+  "category": "seminar",
+  "local": "assets/img/team/team-14",
+  "alt": "A packed room at a MAXIMUS event",
+  "orientation": "landscape"
+ },
+ {
+  "category": "seminar",
+  "local": "assets/img/team/team-13",
+  "alt": "Members connecting at a MAXIMUS gathering",
+  "orientation": "landscape"
+ },
+ {
+  "category": "seminar",
+  "local": "assets/img/team/team-12",
+  "alt": "A MAXIMUS event in full energy",
+  "orientation": "landscape"
+ },
+ {
+  "category": "leadership",
+  "local": "assets/img/team/team-10",
+  "alt": "A MAXIMUS speaker addressing the room",
+  "orientation": "landscape"
+ },
+ {
+  "category": "leadership",
+  "local": "assets/img/team/team-15",
+  "alt": "A recognition moment on stage at a MAXIMUS event",
+  "orientation": "landscape"
+ },
+ {
+  "category": "leadership",
+  "local": "assets/img/team/team-16",
+  "alt": "A smiling MAXIMUS member at an event",
+  "orientation": "portrait"
+ },
+ {
+  "category": "networking",
+  "local": "assets/img/team/team-17",
+  "alt": "MAXIMUS members networking at an event",
+  "orientation": "portrait"
+ },
+ {
+  "category": "networking",
+  "local": "assets/img/team/team-06",
+  "alt": "MAXIMUS members together in maroon outfits",
+  "orientation": "portrait"
+ },
+ {
+  "category": "networking",
+  "local": "assets/img/team/team-07",
+  "alt": "Four MAXIMUS members in matching outfits",
+  "orientation": "portrait"
+ },
+ {
+  "category": "portrait",
+  "local": "assets/img/team/team-16",
+  "alt": "A MAXIMUS member",
+  "orientation": "portrait"
+ },
+ {
+  "category": "portrait",
+  "local": "assets/img/team/team-03",
+  "alt": "The MAXIMUS community",
+  "orientation": "landscape"
+ },
+ {
+  "category": "portrait",
+  "local": "assets/img/team/team-01",
+  "alt": "MAXIMUS members",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-03",
+  "alt": "A MAXIMUS member smiling at the team hangout",
+  "orientation": "landscape"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-28",
+  "alt": "Friends at the MAXIMUS hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-18",
+  "alt": "Air hockey at the team hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-36",
+  "alt": "Two members smiling together at the hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-16",
+  "alt": "A member at the arcade hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-22",
+  "alt": "A member having fun at the hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-27",
+  "alt": "Smiles at the team hangout",
+  "orientation": "portrait"
+ },
+ {
+  "category": "hangout",
+  "local": "assets/img/team/hangout-13",
+  "alt": "A selfie at the MAXIMUS hangout",
+  "orientation": "landscape"
+ },
+ {
+  "category": "moments",
+  "local": "assets/img/team/team-15",
+  "alt": "A recognition moment on stage",
+  "orientation": "landscape"
+ },
+ {
+  "category": "moments",
+  "local": "assets/img/team/team-21",
+  "alt": "Table tennis during a MAXIMUS gathering",
+  "orientation": "portrait"
+ },
+ {
+  "category": "moments",
+  "local": "assets/img/team/team-10",
+  "alt": "A speaker on stage at a MAXIMUS event",
+  "orientation": "landscape"
+ },
+ {
+  "category": "moments",
+  "local": "assets/img/team/team-06",
+  "alt": "Members in matching maroon outfits",
+  "orientation": "portrait"
+ },
+ {
+  "category": "freelancer",
+  "url": "https://images.unsplash.com/photo-1604933762021-54a5858c9832",
+  "page": "https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4",
+  "alt": "Young Black woman with long braids typing on a laptop at her desk",
+  "photographer": "Daniel Thomas",
+  "orientation": "landscape"
+ },
+ {
+  "category": "freelancer",
+  "url": "https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0",
+  "page": "https://unsplash.com/photos/a-man-sitting-on-the-floor-using-a-laptop-computer-4hnbH0pdeJo",
+  "alt": "Smiling young Black man working on a laptop at home",
+  "photographer": "Maiye Jeremiah",
+  "orientation": "landscape"
+ },
+ {
+  "category": "freelancer",
+  "url": "https://images.unsplash.com/photo-1620829813573-7c9e1877706f",
+  "page": "https://unsplash.com/photos/man-in-gray-crew-neck-t-shirt-using-laptop-computer-KUzlAah2dog",
+  "alt": "Young Ghanaian man working on a laptop on a university campus in Kumasi",
+  "photographer": "Kojo Kwarteng",
+  "orientation": "landscape"
+ },
+ {
+  "category": "learning",
+  "url": "https://images.unsplash.com/photo-1793697601837-aa25fd1c0d1b",
+  "page": "https://unsplash.com/photos/two-women-working-on-laptop-nZ0gXsbChxA",
+  "alt": "Two young Black women learning together on a laptop in a workspace",
+  "photographer": "Ufoma Ojo",
+  "orientation": "landscape"
+ },
+ {
+  "category": "learning",
+  "url": "https://images.unsplash.com/photo-1637856794303-d864ce316444",
+  "page": "https://unsplash.com/photos/a-couple-of-people-sitting-at-a-table-with-a-laptop-T4QfHGrqT5k",
+  "alt": "Young Nigerian professionals working together at a table with a laptop",
+  "photographer": "Francis Odeyemi",
+  "orientation": "landscape"
+ },
+ {
+  "category": "learning",
+  "url": "https://images.unsplash.com/photo-1655720357872-ce227e4164ba",
+  "page": "https://unsplash.com/photos/a-group-of-people-sitting-on-a-couch-looking-at-a-laptop-M7ALc3UuX_g",
+  "alt": "Group of young African women gathered around a laptop on a couch",
+  "photographer": "Iwaria Inc.",
+  "orientation": "landscape"
+ },
+ {
+  "category": "meeting",
+  "url": "https://images.unsplash.com/photo-1573164574511-73c773193279",
+  "page": "https://unsplash.com/photos/photography-of-people-inside-room-during-daytime-rg1y72eKw6o",
+  "alt": "Diverse team in a business meeting in a bright office",
+  "photographer": "Christina @ wocintechchat.com",
+  "orientation": "landscape"
+ },
+ {
+  "category": "meeting",
+  "url": "https://images.unsplash.com/photo-1644174547761-de211415598e",
+  "page": "https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-dxyyr_UzH6Q",
+  "alt": "South African professionals in a formal meeting around a boardroom table",
+  "photographer": "Andrea Qoqonga",
+  "orientation": "landscape"
+ },
+ {
+  "category": "meeting",
+  "url": "https://images.unsplash.com/photo-1758519289074-9de36003622b",
+  "page": "https://unsplash.com/photos/two-businessmen-discussing-charts-on-a-laptop-OZnnv0FCA6Y",
+  "alt": "Two businessmen reviewing charts on a laptop in a modern cafe",
+  "photographer": "Vitaly Gariev",
+  "orientation": "landscape"
+ },
+ {
+  "category": "personal-development",
+  "url": "https://images.unsplash.com/photo-1516182823370-7a5fa91445c3",
+  "page": "https://unsplash.com/photos/selective-focus-photography-of-woman-reading-book-while-sitting-at-bench-kSTcz5gE018",
+  "alt": "Young Black woman reading a book on a bench outdoors",
+  "photographer": "Gift Habeshaw",
+  "orientation": "landscape"
+ },
+ {
+  "category": "personal-development",
+  "url": "https://images.unsplash.com/photo-1558478551-79cf7979df46",
+  "page": "https://unsplash.com/photos/person-about-to-write-on-notebook-f0WseEEDKv4",
+  "alt": "Hand poised to write in a planner notebook",
+  "photographer": "Alexa Williams",
+  "orientation": "landscape"
+ },
+ {
+  "category": "personal-development",
+  "url": "https://images.unsplash.com/photo-1758525861622-f4e7ac86a2d7",
+  "page": "https://unsplash.com/photos/young-woman-writing-at-a-desk-with-books-7Wf684C9nwU",
+  "alt": "Young woman focused on writing notes at a desk with books",
+  "photographer": "Vitaly Gariev",
+  "orientation": "landscape"
+ }
+]
