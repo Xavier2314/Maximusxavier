@@ -33,6 +33,15 @@ function logoSvg(variant = "full", { mono = false, cls = "", label = "MAXIMUS" }
   return out + "</svg>";
 }
 
+// The mark appears dozens of times per page; reference one shared definition instead of
+// repeating ~3KB of path data each time.
+const markUse = (mono = false, cls = "") =>
+  `<svg class="logo logo--mark ${cls}" viewBox="${logo.MARK_VIEWBOX}" aria-hidden="true" focusable="false"><use href="#mx-mark${mono ? "-mono" : ""}"/></svg>`;
+const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>` +
+  `<symbol id="mx-mark" viewBox="${logo.MARK_VIEWBOX}">${logo.MARK_PATHS.map((p) => `<path d="${p.d}" fill="${FILL[p.fill]}"/>`).join("")}</symbol>` +
+  `<symbol id="mx-mark-mono" viewBox="${logo.MARK_VIEWBOX}">${logo.MARK_PATHS.map((p) => `<path d="${p.d}" fill="currentColor"/>`).join("")}</symbol>` +
+  `</defs></svg>`;
+
 /* --------------------------------------------------------------- icons ---- */
 const ICONS = {
   arrow: '<path d="M5 12h14"/><path d="m13 5 7 7-7 7"/>',
@@ -85,7 +94,7 @@ const icon = (name, cls = "") =>
 
 /* -------------------------------------------------------------- photos ---- */
 const byCat = photos.reduce((m, p) => ((m[p.category] ||= []).push(p), m), {});
-const unsplash = (url, w) => `${url}?auto=format&fit=crop&q=72&w=${w}`;
+const unsplash = (url, w) => `${url}?auto=format&fit=crop&q=65&w=${w}`;
 function photo(cat, idx = 0, spec = "", sizes, eager = false) {
   sizes = (sizes || "").replace(/^\|+/, "") || "(max-width: 768px) 100vw, 50vw";
   const parts = spec.replace(/^:+/, "").split(/\s+/).filter(Boolean);
@@ -99,13 +108,13 @@ function photo(cat, idx = 0, spec = "", sizes, eager = false) {
   const list = byCat[cat] || [];
   const p = list.length ? list[idx % list.length] : null;
   const inner = p && p.local
-    ? `<img src="${p.local}-1600.jpg" srcset="${p.local}-800.jpg 800w, ${p.local}-1600.jpg 1600w" sizes="${sizes}" alt="${(p.alt || "").replace(/"/g, "&quot;")}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`
+    ? `<img src="${p.local}-960.webp" srcset="${p.local}-480.webp 480w, ${p.local}-960.webp 960w, ${p.local}-1600.webp 1600w" sizes="${sizes}" alt="${(p.alt || "").replace(/"/g, "&quot;")}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`
     : p
-    ? `<img src="${unsplash(p.url, 1200)}" srcset="${[600, 900, 1200, 1600, 2200].map((w) => `${unsplash(p.url, w)} ${w}w`).join(", ")}" sizes="${sizes}" alt="${(p.alt || "").replace(/"/g, "&quot;")}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`
+    ? `<img src="${unsplash(p.url, 1200)}" srcset="${[480, 800, 1200, 1600].map((w) => `${unsplash(p.url, w)} ${w}w`).join(", ")}" sizes="${sizes}" alt="${(p.alt || "").replace(/"/g, "&quot;")}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">`
     : "";
   const credit = p && p.photographer ? ` data-credit="Photo: ${p.photographer} / Unsplash"` : "";
   const fb = inline ? "span" : "div";
-  return `<${tag} class="ph ${cls}"${attrs}${credit}><${fb} class="ph__fallback" aria-hidden="true">${logoSvg("mark", { mono: true, label: "" })}</${fb}>${inner}</${tag}>`;
+  return `<${tag} class="ph ${cls}"${attrs}${credit}><${fb} class="ph__fallback" aria-hidden="true">${markUse(true)}</${fb}>${inner}</${tag}>`;
 }
 
 /* ---------------------------------------------------------- navigation ---- */
@@ -245,7 +254,7 @@ ${url ? `<meta property="og:url" content="${url}">` : ""}
 }
 
 function chrome() {
-  return `
+  return `${SPRITE}
 <div class="preloader" data-preloader aria-hidden="true">
   <div class="preloader__panel preloader__panel--a"></div>
   <div class="preloader__panel preloader__panel--b"></div>
@@ -255,7 +264,7 @@ function chrome() {
     <p class="preloader__tag">Fulfilment in Maximized Potential.</p>
   </div>
 </div>
-<div class="pt" data-pt aria-hidden="true"><div class="pt__a"></div><div class="pt__b"></div><div class="pt__logo">${logoSvg("mark", { label: "" })}</div></div>
+<div class="pt" data-pt aria-hidden="true"><div class="pt__a"></div><div class="pt__b"></div><div class="pt__logo">${markUse(false)}</div></div>
 <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span data-progress></span></div>
@@ -278,18 +287,29 @@ function chrome() {
 </div>`;
 }
 
+// One combined, cache-busted script instead of seven separate requests.
+const BUNDLE = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js", "vendor/SplitText.min.js", "vendor/CustomEase.min.js", "vendor/lenis.min.js", "js/content.js", "js/main.js"]
+  .map((f) => `/* ${f} */\n` + read(`assets/${f}`).replace(/\/\/# sourceMappingURL=.*$/gm, ""))
+  .join(";\n");
+fs.writeFileSync(path.join(ROOT, "assets/app.js"), BUNDLE);
+
+// CMS content is inlined into every page at build time (re-built on every CMS save),
+// so pages render events/testimonials without extra network requests.
+const CONTENT = {};
+for (const f of fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsWith(".json"))) {
+  CONTENT[f.replace(/\.json$/, "")] = readJSON(`content/${f}`, null);
+}
+const CONTENT_TAG = `<script id="mx-content" type="application/json">${JSON.stringify(CONTENT).replace(/</g, "\\u003c")}</script>`;
+
 const SCRIPTS = `
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/SplitText.min.js" defer></script>
-<script src="assets/vendor/CustomEase.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/content.js?v=${VERSION}" defer></script>
-<script src="assets/js/main.js?v=${VERSION}" defer></script>`;
+${CONTENT_TAG}
+<script src="assets/app.js?v=${VERSION}" defer></script>`;
 
 /* ---------------------------------------------------------- templating ---- */
 function render(src) {
   return src
+    .replace(/\{\{logo:markfull\}\}/g, () => logoSvg("mark"))
+    .replace(/\{\{logo:mark(?::(mono))?\}\}/g, (_, m) => markUse(!!m))
     .replace(/\{\{logo:(\w+)(?::(mono))?\}\}/g, (_, v, m) => logoSvg(v, { mono: !!m }))
     .replace(/\{\{icon:([\w-]+)(?::([\w -]+))?\}\}/g, (_, n, c) => icon(n, c || ""))
     .replace(/\{\{ph:([\w-]+)(?::(\d+))?(?::([^}|]*))?(?:\|([^}]*))?\}\}/g, (_, cat, i, spec, sizes) =>

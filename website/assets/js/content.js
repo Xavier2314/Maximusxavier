@@ -27,7 +27,10 @@
     u = String(u || "").trim();
     return /^(https?:|mailto:|tel:|\/|[\w-]+\.html)/i.test(u) ? u : "";
   }
+  var INLINE = null;
+  try { var tag = document.getElementById("mx-content"); if (tag) INLINE = JSON.parse(tag.textContent); } catch (e) { INLINE = null; }
   function get(name) {
+    if (INLINE && Object.prototype.hasOwnProperty.call(INLINE, name)) return Promise.resolve(INLINE[name]);
     return fetch("content/" + name + ".json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { return null; });

@@ -921,3 +921,18 @@ body.menu-open .nav::before { opacity: 0; }
 @media (max-width: 620px) { .tgrid { grid-template-columns: 1fr; } }
 .final .simple { color: rgba(255,255,255,.82); }
 .final .simple strong { color: var(--white); }
+
+/* ======================= performance ======================= */
+/* Grain: a static texture costs nothing; an animated full-screen layer repaints every frame. */
+.grain { animation: none; inset: 0; }
+.hero__aurora { will-change: transform; }
+/* Phones & low-power devices: keep the look, drop the most expensive effects. */
+.lite .grain { display: none; }
+.lite .hero__aurora { animation: none; filter: none; }
+.lite .nav::before, .lite .hero__chip, .lite .modal__bg, .lite .merch__cap, .lite .feature__float, .lite .newsfield { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lite .nav::before { background: rgba(15, 23, 42, .92); }
+.lite .nav.is-light::before { background: rgba(255, 255, 255, .95); }
+.lite .cta__rings { display: none; }
+.lite .ph img { transition: none; }
+/* Skip rendering work for far-below-the-fold footer art until it's near. */
+.footer__giant { content-visibility: auto; contain-intrinsic-size: 1px 300px; }
