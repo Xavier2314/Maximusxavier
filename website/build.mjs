@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadLms, renderLmsToken, renderCoursePage, courseFile } from "./lms.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -18,6 +19,8 @@ const site = readJSON("content/site.json", {});
 const logo = readJSON("src/logo.json");
 const photos = readJSON("src/photos.json", []);
 const BASE_URL = (site.url || "").replace(/\/$/, "");
+const APP_URL = (site.appUrl || "").trim();
+const lms = loadLms(ROOT);
 const VERSION = Date.now().toString(36);
 
 /* ---------------------------------------------------------------- logo ---- */
@@ -123,6 +126,7 @@ const NAV = [
   { id: "what-is", href: "what-is-maximus.html", label: "What is MAXIMUS?" },
   { id: "about", href: "about.html", label: "About" },
   { id: "what-we-do", href: "what-we-do.html", label: "What We Do" },
+  { id: "learn", href: "learn.html", label: "Learn" },
   { id: "development", href: "development.html", label: "Development" },
   { id: "community", href: "community.html", label: "Community" },
   { id: "events", href: "events.html", label: "Events" },
@@ -142,7 +146,7 @@ function socials(cls = "") {
 }
 
 function header(active) {
-  const links = NAV.filter((n) => !["home", "development", "contact"].includes(n.id));
+  const links = NAV.filter((n) => !["home", "development", "contact", "leadership"].includes(n.id));
   return `
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
@@ -314,21 +318,19 @@ function render(src) {
     .replace(/\{\{icon:([\w-]+)(?::([\w -]+))?\}\}/g, (_, n, c) => icon(n, c || ""))
     .replace(/\{\{ph:([\w-]+)(?::(\d+))?(?::([^}|]*))?(?:\|([^}]*))?\}\}/g, (_, cat, i, spec, sizes) =>
       photo(cat, Number(i || 0), spec || "", sizes, /\beager\b/.test(spec || "")))
-    .replace(/\{\{socials\}\}/g, () => socials("socials--lg"));
+    .replace(/\{\{socials\}\}/g, () => socials("socials--lg"))
+    .replace(/\{\{lms:(\w+)\}\}/g, (_, n) => renderLmsToken(lms, n, icon))
+    .replace(/\{\{app-url\}\}/g, () => APP_URL || "contact.html");
 }
 
 const pagesDir = path.join(ROOT, "src/pages");
 const sitemap = [];
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith(".html"))) {
-  const raw = fs.readFileSync(path.join(pagesDir, file), "utf8");
-  const m = raw.match(/^<!--(\{[\s\S]*?\})-->\s*/);
-  if (!m) throw new Error(`${file}: missing meta header`);
-  const meta = { ...JSON.parse(m[1]), file };
-  const body = render(raw.slice(m[0].length));
+function writePage(meta, rawBody) {
+  const body = render(rawBody);
   const html = `${head(meta)}
 <body data-page="${meta.id}" class="theme-${meta.theme || "light"}">
 ${chrome()}
-${header(meta.id)}
+${header(meta.nav || meta.id)}
 <main id="main" class="main" data-lenis-content>
 ${body}
 </main>
@@ -337,10 +339,26 @@ ${SCRIPTS}
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(ROOT, file), html);
-  if (!meta.noindex) sitemap.push(file === "index.html" ? "" : file);
+  fs.writeFileSync(path.join(ROOT, meta.file), html);
+  if (!meta.noindex) sitemap.push(meta.file === "index.html" ? "" : meta.file);
+}
+
+for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith(".html"))) {
+  const raw = fs.readFileSync(path.join(pagesDir, file), "utf8");
+  const m = raw.match(/^<!--(\{[\s\S]*?\})-->\s*/);
+  if (!m) throw new Error(`${file}: missing meta header`);
+  writePage({ ...JSON.parse(m[1]), file }, raw.slice(m[0].length));
   console.log("built", file);
 }
+
+// One page per Network Varsity course, generated from src/lms/courses.json.
+for (const f of fs.readdirSync(ROOT).filter((f) => /^course-[a-z]{2}-\d{3}\.html$/.test(f))) fs.unlinkSync(path.join(ROOT, f));
+for (const c of lms.courses) {
+  const desc = `${c.code} ${c.title}: a Network Varsity course by MAXIMUS. Topics: ${(c.topics || []).join(", ")}.`.slice(0, 300);
+  writePage({ id: "course", nav: "learn", title: `${c.code} ${c.title}`, description: desc.replace(/"/g, "&quot;"), file: courseFile(c.code) },
+    renderCoursePage(lms, c, icon, APP_URL));
+}
+console.log("built", lms.courses.length, "course pages");
 
 if (BASE_URL) {
   fs.writeFileSync(

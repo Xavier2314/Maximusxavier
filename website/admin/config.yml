@@ -195,6 +195,7 @@ collections:
         fields:
           - { name: url, label: Site URL (e.g. https://maximus.example), widget: string, required: false }
           - { name: contactEmail, label: Official contact email, widget: string, required: false }
+          - { name: appUrl, label: "MAXIMUS app link (where 'Start learning' goes)", widget: string, required: false }
           - { name: contactPhone, label: Official phone, widget: string, required: false }
           - { name: location, label: Location, widget: string, required: false }
           - { name: explainerVideo, label: "'What is MAXIMUS?' video (YouTube link or .mp4 file)", widget: string, required: false }

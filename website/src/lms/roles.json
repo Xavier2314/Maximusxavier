@@ -1,0 +1,30 @@
+[
+  {
+    "key": "learner",
+    "name": "Learner"
+  },
+  {
+    "key": "trainer",
+    "name": "Trainer"
+  },
+  {
+    "key": "mentor",
+    "name": "Mentor"
+  },
+  {
+    "key": "school_lead",
+    "name": "School Lead"
+  },
+  {
+    "key": "lms_admin",
+    "name": "LMS Administrator"
+  },
+  {
+    "key": "varsity_coordinator",
+    "name": "Academic / Varsity Coordinator"
+  },
+  {
+    "key": "leadership_sponsor",
+    "name": "Leadership Sponsor"
+  }
+]

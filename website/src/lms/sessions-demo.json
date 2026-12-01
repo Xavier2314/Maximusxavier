@@ -1,0 +1,37 @@
+{
+  "label": "DEMO - not real events",
+  "sessions": [
+    {
+      "id": "demo-s1",
+      "title": "Orientation Live Class (DEMO)",
+      "courseCode": "BF-001",
+      "trainer": "Demo Trainer",
+      "type": "online",
+      "startOffsetDays": 3,
+      "startHourUtc": 17,
+      "durationMin": 60,
+      "meetingUrl": null,
+      "recording": {
+        "status": "placeholder",
+        "url": null
+      },
+      "isDemo": true
+    },
+    {
+      "id": "demo-s2",
+      "title": "Freelancing Foundations Q&A (DEMO)",
+      "courseCode": "FD-101",
+      "trainer": "Demo Trainer",
+      "type": "in_person",
+      "startOffsetDays": 7,
+      "startHourUtc": 16,
+      "durationMin": 90,
+      "meetingUrl": null,
+      "recording": {
+        "status": "placeholder",
+        "url": null
+      },
+      "isDemo": true
+    }
+  ]
+}

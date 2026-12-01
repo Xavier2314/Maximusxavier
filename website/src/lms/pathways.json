@@ -1,0 +1,376 @@
+[
+  {
+    "key": "new_member",
+    "name": "New Member",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Orientation",
+        "courseCodes": [
+          "BF-001"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Business Foundation",
+        "courseCodes": [
+          "BF-002",
+          "BF-003",
+          "BF-006"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Product and company literacy",
+        "courseCodes": [
+          "BF-004",
+          "BF-005"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Network Marketing Foundation",
+        "courseCodes": [
+          "NM-301"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Personal Development",
+        "courseCodes": [
+          "PD-601"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 6,
+        "label": "Introduction to Freelancing",
+        "courseCodes": [
+          "FD-101"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 7,
+        "label": "Choose a digital skill",
+        "courseCodes": [
+          "DT-201"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 8,
+        "label": "First practical assignment",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      }
+    ]
+  },
+  {
+    "key": "freelancing",
+    "name": "Freelancing",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Freelancing Foundation",
+        "courseCodes": [
+          "FD-101"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Skill Selection",
+        "courseCodes": [
+          "FD-102"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Selected Digital Skills courses",
+        "courseCodes": [
+          "DT-201",
+          "DT-211"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Profile and Portfolio",
+        "courseCodes": [
+          "FD-103",
+          "FD-104"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Opportunity Research",
+        "courseCodes": [
+          "FD-105"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 6,
+        "label": "Proposal Writing",
+        "courseCodes": [
+          "FD-106"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 7,
+        "label": "Project Delivery",
+        "courseCodes": [
+          "FD-107"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 8,
+        "label": "Monetization and Finance",
+        "courseCodes": [
+          "FD-108",
+          "MF-402",
+          "MF-403"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 9,
+        "label": "Portfolio Capstone",
+        "courseCodes": [
+          "DT-211"
+        ],
+        "mappingIsAssumption": true
+      }
+    ]
+  },
+  {
+    "key": "network_marketing_builder",
+    "name": "Network Marketing Builder",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Business Foundation",
+        "courseCodes": [
+          "BF-001",
+          "BF-002",
+          "BF-006"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Product Education",
+        "courseCodes": [
+          "NM-302"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Compensation Plan Literacy",
+        "courseCodes": [
+          "BF-005",
+          "NM-303"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Prospecting",
+        "courseCodes": [
+          "NM-304"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Presentation",
+        "courseCodes": [
+          "NM-305"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 6,
+        "label": "Follow-up",
+        "courseCodes": [
+          "NM-306"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 7,
+        "label": "Customer Care",
+        "courseCodes": [
+          "NM-307"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 8,
+        "label": "Team Onboarding",
+        "courseCodes": [
+          "NM-308"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 9,
+        "label": "Field Practice Review",
+        "courseCodes": [
+          "NM-309"
+        ],
+        "mappingIsAssumption": true
+      }
+    ]
+  },
+  {
+    "key": "existing_member_development",
+    "name": "Existing Member Development",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Diagnostic assessment",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Select gaps across relevant schools",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Intermediate or advanced courses",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Practical improvement project",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Mentor review",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      }
+    ]
+  },
+  {
+    "key": "team_leader",
+    "name": "Team Leader",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Leadership Foundations",
+        "courseCodes": [
+          "LD-501"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Communication",
+        "courseCodes": [
+          "LD-502"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Coaching",
+        "courseCodes": [
+          "LD-503"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Team Management",
+        "courseCodes": [
+          "LD-504"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Training Skills",
+        "courseCodes": [
+          "LD-505"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 6,
+        "label": "Developing Future Leaders",
+        "courseCodes": [
+          "LD-507"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 7,
+        "label": "Supervised leadership project",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      }
+    ]
+  },
+  {
+    "key": "trainer_facilitator",
+    "name": "Trainer / Facilitator",
+    "steps": [
+      {
+        "order": 1,
+        "label": "Advanced subject competence",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 2,
+        "label": "Learning Design",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 3,
+        "label": "Facilitation Skills",
+        "courseCodes": [
+          "LD-505"
+        ],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 4,
+        "label": "Assessment and Feedback",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 5,
+        "label": "Supervised teaching practice",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      },
+      {
+        "order": 6,
+        "label": "Trainer approval and periodic review",
+        "courseCodes": [],
+        "mappingIsAssumption": true
+      }
+    ]
+  }
+]

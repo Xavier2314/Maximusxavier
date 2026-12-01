@@ -389,6 +389,32 @@
   }
   $$("form[data-form]").forEach(wireForm);
 
+  /* ----------------------------------------------- course catalogue filter */
+  $$("[data-lms-filter]").forEach(function (box) {
+    var grid = $("[data-lms-grid]"), none = $("[data-lms-none]"), countEl = $("[data-filter-count]", box);
+    var q = $("[data-filter-q]", box), lvl = $("[data-filter-level]", box), chips = $$("[data-filter-school]", box);
+    var cards = $$("[data-course]", grid), school = "", rt;
+    function apply() {
+      var words = (q.value || "").toLowerCase().trim().split(/\s+/).filter(Boolean), level = lvl.value, shown = 0;
+      cards.forEach(function (c) {
+        var ok = (!school || c.getAttribute("data-school") === school) && (!level || c.getAttribute("data-level") === level) &&
+          words.every(function (w) { return c.getAttribute("data-q").indexOf(w) !== -1; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      countEl.textContent = shown; none.hidden = shown > 0;
+      clearTimeout(rt); rt = setTimeout(function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 200);
+    }
+    function setSchool(slug) {
+      school = slug || "";
+      chips.forEach(function (ch) { ch.classList.toggle("is-on", ch.getAttribute("data-filter-school") === school); ch.setAttribute("aria-pressed", ch.getAttribute("data-filter-school") === school); });
+      apply();
+    }
+    chips.forEach(function (ch) { ch.addEventListener("click", function () { setSchool(ch.getAttribute("data-filter-school")); }); });
+    q.addEventListener("input", apply);
+    lvl.addEventListener("change", apply);
+    $$("[data-school-jump]").forEach(function (a) { a.addEventListener("click", function () { setSchool(a.getAttribute("data-school-jump")); }); });
+  });
+
   /* ------------------------------------------------------------ modal ---- */
   var modal = $("[data-modal]");
   var lastFocus = null;

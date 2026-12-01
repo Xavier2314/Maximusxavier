@@ -1,0 +1,37 @@
+[
+  {
+    "level": 0,
+    "name": "Orientation & Readiness",
+    "forWhom": "New or returning learner",
+    "capability": "Understands the platform, learning expectations, business overview and personal development plan.",
+    "evidenceToProgress": "Orientation quiz and learning agreement."
+  },
+  {
+    "level": 1,
+    "name": "Foundation",
+    "forWhom": "Learner building core understanding",
+    "capability": "Can explain the core business model, key terms, ethical expectations and foundational concepts.",
+    "evidenceToProgress": "Knowledge checks and foundation assignment."
+  },
+  {
+    "level": 2,
+    "name": "Practitioner",
+    "forWhom": "Learner applying skills",
+    "capability": "Can complete guided tasks, use relevant tools and demonstrate basic business activities.",
+    "evidenceToProgress": "Practical assignments and observed demonstration."
+  },
+  {
+    "level": 3,
+    "name": "Advanced Builder",
+    "forWhom": "Experienced practitioner",
+    "capability": "Can plan, troubleshoot, improve workflows and deliver consistent outcomes in a chosen pathway.",
+    "evidenceToProgress": "Portfolio, case study or business improvement project."
+  },
+  {
+    "level": 4,
+    "name": "Leadership & Facilitation",
+    "forWhom": "Approved experienced learner",
+    "capability": "Can coach, mentor, facilitate training and evaluate learner work within approved scope.",
+    "evidenceToProgress": "Leadership project, observed facilitation and trainer approval."
+  }
+]
