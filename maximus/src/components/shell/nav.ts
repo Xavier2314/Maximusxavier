@@ -58,6 +58,8 @@ export const NAV: NavSection[] = [
       { href: "/why", label: "My Why", icon: "heart" },
       { href: "/growth", label: "Growth focus", icon: "compass" },
       { href: "/academy", label: "Academy", icon: "graduation" },
+      { href: "/varsity", label: "Network Varsity", icon: "graduation" },
+      { href: "/varsity/review", label: "Varsity review queue", icon: "check", anyPermission: ["lms_review", "lms_admin"] },
       { href: "/ai", label: "Maximus AI", icon: "sparkles" },
     ],
   },
@@ -132,6 +134,7 @@ export const OFFICE_NAV: NavSection[] = [
     title: "Organisation settings",
     items: [
       { href: "/admin/content", label: "Content", icon: "book", permission: "manage_content" },
+      { href: "/varsity/admin", label: "Varsity analytics", icon: "chart", permission: "lms_admin" },
       { href: "/admin/checklists", label: "Push a checklist", icon: "list-checks", roles: ["super_admin"] },
       { href: "/admin/daily", label: "Checklist & thoughts", icon: "clipboard", permission: "manage_content" },
       { href: "/admin/settings", label: "Settings", icon: "sliders", permission: "manage_roles" },

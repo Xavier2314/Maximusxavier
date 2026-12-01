@@ -14,7 +14,9 @@ export type Permission =
   | "publish_announcements"
   | "manage_content"
   | "manage_roles"
-  | "view_org_analytics";
+  | "view_org_analytics"
+  | "lms_admin"
+  | "lms_review";
 
 export type RoleKey =
   | "member" | "downline" | "upline" | "sponsor"
