@@ -29,7 +29,7 @@ export default async function AcademyPage() {
 
   return (
     <>
-      <PageHeader title="Academy" description="Courses on prospecting, sales, leadership and personal growth, at your own pace."
+      <PageHeader title="Academy" description="Network Varsity: 8 schools of courses on freelancing, digital skills, business, money, leadership and personal growth. Learn at your own pace."
         action={total > 0 ? (
           <div className="w-56">
             <p className="flex justify-between text-sm"><span className="text-fg-muted">Your progress</span><span className="font-medium tabular-nums">{completed} of {total}</span></p>

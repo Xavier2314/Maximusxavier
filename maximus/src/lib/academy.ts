@@ -1,4 +1,13 @@
 export const CATEGORIES = [
+  // Network Varsity schools (seeded by migration 20261201150100_network_varsity_courses).
+  { key: "nv_business_foundation", label: "Network Varsity · Business Foundation", gradient: "bg-[#305ee6]" },
+  { key: "nv_freelancing_digital_career", label: "Network Varsity · Freelancing & Digital Career", gradient: "bg-[#3f7d0f]" },
+  { key: "nv_digital_skills_technology", label: "Network Varsity · Digital Skills & Technology", gradient: "bg-[#0f172a]" },
+  { key: "nv_network_marketing", label: "Network Varsity · Network Marketing", gradient: "bg-[#1e3a8a]" },
+  { key: "nv_monetization_financial_intelligence", label: "Network Varsity · Monetization & Financial Intelligence", gradient: "bg-[#14532d]" },
+  { key: "nv_leadership_team_development", label: "Network Varsity · Leadership & Team Development", gradient: "bg-[#0f172a]" },
+  { key: "nv_personal_development_productivity", label: "Network Varsity · Personal Development & Productivity", gradient: "bg-[#4f9a10]" },
+  { key: "nv_business_systems_entrepreneurship", label: "Network Varsity · Business Systems & Entrepreneurship", gradient: "bg-[#1e293b]" },
   { key: "getting_started", label: "Getting Started", gradient: "bg-[#305ee6]" },
   { key: "onboarding_academy", label: "Onboarding Academy", gradient: "bg-[#0f172a]" },
   { key: "prospecting_masterclass", label: "Prospecting Masterclass", gradient: "bg-[#3f7d0f]" },
