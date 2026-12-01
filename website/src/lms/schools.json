@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "business-foundation",
+    "prefix": "BF",
+    "name": "Business Foundation",
+    "purpose": "Help every learner understand the organization, the two-pillar model, the products and the responsibilities involved before taking action.",
+    "order": 1,
+    "courseCodes": [
+      "BF-001",
+      "BF-002",
+      "BF-003",
+      "BF-004",
+      "BF-005",
+      "BF-006"
+    ]
+  },
+  {
+    "slug": "freelancing-digital-career",
+    "prefix": "FD",
+    "name": "Freelancing & Digital Career",
+    "purpose": "Help learners understand freelancing as a professional service business, from choosing a skill to client delivery and career development.",
+    "order": 2,
+    "courseCodes": [
+      "FD-101",
+      "FD-102",
+      "FD-103",
+      "FD-104",
+      "FD-105",
+      "FD-106",
+      "FD-107",
+      "FD-108"
+    ]
+  },
+  {
+    "slug": "digital-skills-technology",
+    "prefix": "DT",
+    "name": "Digital Skills & Technology",
+    "purpose": "Provide practical technical training. Learners choose a specialization and build evidence of competence rather than attempting to master every tool at once.",
+    "order": 3,
+    "courseCodes": [
+      "DT-201",
+      "DT-202",
+      "DT-203",
+      "DT-204",
+      "DT-205",
+      "DT-206",
+      "DT-207",
+      "DT-208",
+      "DT-209",
+      "DT-210",
+      "DT-211"
+    ]
+  },
+  {
+    "slug": "network-marketing",
+    "prefix": "NM",
+    "name": "Network Marketing",
+    "purpose": "Teach the principles and practical skills required to develop customers and a team responsibly, using the organization's approved information.",
+    "order": 4,
+    "courseCodes": [
+      "NM-301",
+      "NM-302",
+      "NM-303",
+      "NM-304",
+      "NM-305",
+      "NM-306",
+      "NM-307",
+      "NM-308",
+      "NM-309"
+    ]
+  },
+  {
+    "slug": "monetization-financial-intelligence",
+    "prefix": "MF",
+    "name": "Monetization & Financial Intelligence",
+    "purpose": "Develop practical money skills and responsible approaches to earning, pricing, budgeting and business records.",
+    "order": 5,
+    "courseCodes": [
+      "MF-401",
+      "MF-402",
+      "MF-403",
+      "MF-404",
+      "MF-405",
+      "MF-406",
+      "MF-407"
+    ]
+  },
+  {
+    "slug": "leadership-team-development",
+    "prefix": "LD",
+    "name": "Leadership & Team Development",
+    "purpose": "Prepare experienced members to support people, coordinate teams and develop future leaders.",
+    "order": 6,
+    "courseCodes": [
+      "LD-501",
+      "LD-502",
+      "LD-503",
+      "LD-504",
+      "LD-505",
+      "LD-506",
+      "LD-507"
+    ]
+  },
+  {
+    "slug": "personal-development-productivity",
+    "prefix": "PD",
+    "name": "Personal Development & Productivity",
+    "purpose": "Build the personal habits and learning capabilities that support responsible and consistent business activity.",
+    "order": 7,
+    "courseCodes": [
+      "PD-601",
+      "PD-602",
+      "PD-603",
+      "PD-604",
+      "PD-605",
+      "PD-606",
+      "PD-607"
+    ]
+  },
+  {
+    "slug": "business-systems-entrepreneurship",
+    "prefix": "BE",
+    "name": "Business Systems & Entrepreneurship",
+    "purpose": "Help learners turn individual activities into documented, measurable and repeatable business processes.",
+    "order": 8,
+    "courseCodes": [
+      "BE-701",
+      "BE-702",
+      "BE-703",
+      "BE-704",
+      "BE-705",
+      "BE-706",
+      "BE-707"
+    ]
+  }
+]

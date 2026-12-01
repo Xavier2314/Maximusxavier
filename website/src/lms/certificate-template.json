@@ -1,0 +1,13 @@
+{
+  "label": "DEMONSTRATION CERTIFICATE - not accredited",
+  "fields": [
+    "learnerName",
+    "courseCode",
+    "courseTitle",
+    "completionDate",
+    "certificateId",
+    "verificationStatus"
+  ],
+  "disclaimer": "Certifies completion of the named course only. It is not a regulated professional licence and does not imply guaranteed business results.",
+  "eligibility": "Issued only when all required lessons are reviewed and required assessments meet the configured standard."
+}

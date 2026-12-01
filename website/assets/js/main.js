@@ -14,6 +14,10 @@
   var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var HAS_GSAP = typeof window.gsap !== "undefined";
   if (!FINE) doc.classList.add("touch");
+  // "Lite" mode for phones and low-power machines: same design, cheaper effects.
+  var LITE = !FINE || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ||
+    !!(navigator.connection && navigator.connection.saveData);
+  if (LITE) doc.classList.add("lite");
   if (REDUCED || !HAS_GSAP) doc.classList.add("no-anim");
 
   var lenis = null;
@@ -98,6 +102,32 @@
     });
   }
   $$("form[data-form]").forEach(wireForm);
+
+  /* ----------------------------------------------- course catalogue filter */
+  $$("[data-lms-filter]").forEach(function (box) {
+    var grid = $("[data-lms-grid]"), none = $("[data-lms-none]"), countEl = $("[data-filter-count]", box);
+    var q = $("[data-filter-q]", box), lvl = $("[data-filter-level]", box), chips = $$("[data-filter-school]", box);
+    var cards = $$("[data-course]", grid), school = "", rt;
+    function apply() {
+      var words = (q.value || "").toLowerCase().trim().split(/\s+/).filter(Boolean), level = lvl.value, shown = 0;
+      cards.forEach(function (c) {
+        var ok = (!school || c.getAttribute("data-school") === school) && (!level || c.getAttribute("data-level") === level) &&
+          words.every(function (w) { return c.getAttribute("data-q").indexOf(w) !== -1; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      countEl.textContent = shown; none.hidden = shown > 0;
+      clearTimeout(rt); rt = setTimeout(function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 200);
+    }
+    function setSchool(slug) {
+      school = slug || "";
+      chips.forEach(function (ch) { ch.classList.toggle("is-on", ch.getAttribute("data-filter-school") === school); ch.setAttribute("aria-pressed", ch.getAttribute("data-filter-school") === school); });
+      apply();
+    }
+    chips.forEach(function (ch) { ch.addEventListener("click", function () { setSchool(ch.getAttribute("data-filter-school")); }); });
+    q.addEventListener("input", apply);
+    lvl.addEventListener("change", apply);
+    $$("[data-school-jump]").forEach(function (a) { a.addEventListener("click", function () { setSchool(a.getAttribute("data-school-jump")); }); });
+  });
 
   /* ------------------------------------------------------------ modal ---- */
   var modal = $("[data-modal]");
@@ -380,17 +410,20 @@
       // duplicate so it loops seamlessly
       for (var i = 0; i < 2; i++) track.appendChild(group.cloneNode(true)).setAttribute("aria-hidden", "true");
       var dir = m.getAttribute("data-marquee") === "right" ? 1 : -1;
-      var x = 0, speed = parseFloat(m.getAttribute("data-speed-x")) || 1, boost = 0, skew = gsap.quickTo(track, "skewX", { duration: .6, ease: "power3" });
+      var x = 0, speed = parseFloat(m.getAttribute("data-speed-x")) || 1, boost = 0, skewT = 0, skewV = 0, visible = false;
       var w = group.offsetWidth;
-      window.addEventListener("resize", function () { w = group.offsetWidth; });
-      ST.create({ trigger: m, start: "top bottom", end: "bottom top", onUpdate: function (self) { var v = self.getVelocity(); boost = clamp(v / 120, -18, 18); skew(clamp(-v / 400, -8, 8)); } });
+      window.addEventListener("resize", function () { w = group.offsetWidth; }, { passive: true });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(m);
+      else visible = true;
+      ST.create({ trigger: m, start: "top bottom", end: "bottom top", onUpdate: function (self) { var v = self.getVelocity(); boost = clamp(v / 120, -18, 18); skewT = LITE ? 0 : clamp(-v / 400, -8, 8); } });
       gsap.ticker.add(function (t, dt) {
+        if (!visible || !w) return; // nothing to do off-screen
         var d = (dt || 16) / 16;
-        boost *= .92;
+        boost *= .92; skewT *= .9; skewV += (skewT - skewV) * .15;
         var dirNow = boost < -1 ? -dir : dir;
         x += (speed + Math.abs(boost)) * dirNow * d;
         if (x <= -w) x += w; if (x > 0) x -= w;
-        track.style.transform = "translate3d(" + x + "px,0,0) skewX(" + gsap.getProperty(track, "skewX") + "deg)";
+        track.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)" + (Math.abs(skewV) > .05 ? " skewX(" + skewV.toFixed(2) + "deg)" : "");
       });
     });
 
@@ -418,8 +451,8 @@
       tl.fromTo(mark, { scale: .5, rotate: -30, autoAlpha: .15 }, { scale: 1.1, rotate: 0, autoAlpha: .22, duration: words.length, ease: "none" }, 0);
       tl.fromTo(markPaths, { y: function (i) { return [-120, 80, 160][i] || 0; } }, { y: 0, duration: words.length * .7, ease: "none" }, 0);
       words.forEach(function (w, i) {
-        tl.fromTo(w, { autoAlpha: 0, yPercent: 60, scale: .9, filter: "blur(12px)" }, { autoAlpha: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, i);
-        if (i < words.length - 1) tl.to(w, { autoAlpha: 0, yPercent: -60, scale: 1.08, filter: "blur(12px)", duration: .4, ease: "power2.in" }, i + .65);
+        tl.fromTo(w, LITE ? { autoAlpha: 0, yPercent: 60 } : { autoAlpha: 0, yPercent: 60, scale: .9, filter: "blur(12px)" }, LITE ? { autoAlpha: 1, yPercent: 0, duration: .5, ease: "power3.out" } : { autoAlpha: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, i);
+        if (i < words.length - 1) tl.to(w, LITE ? { autoAlpha: 0, yPercent: -60, duration: .4, ease: "power2.in" } : { autoAlpha: 0, yPercent: -60, scale: 1.08, filter: "blur(12px)", duration: .4, ease: "power2.in" }, i + .65);
       });
       tl.to(".philo__kicker", { autoAlpha: 1, duration: .4 }, words.length - .4);
     });
@@ -602,96 +635,101 @@
      flee the cursor, breathe, and explode outward as you scroll away.
      ====================================================================== */
   function particles(canvas) {
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas.getContext("2d", { alpha: true });
     var src = $("[data-hero-mark] svg");
     if (!ctx || !src) return;
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
-    var W, H, pts = [], mouse = { x: -9999, y: -9999, on: false }, scrollP = 0, t0 = performance.now(), running = true;
+    var DPR = Math.min(window.devicePixelRatio || 1, LITE ? 1.5 : 2);
+    var W = 0, H = 0, n = 0, X, Y, VX, VY, TX, TY, PH, EX, EY, R, GREEN = [], WHITE = [];
+    var mouse = { x: -9999, y: -9999, on: false }, scrollP = 0, t0 = performance.now(), running = true, inView = true, last = 0;
     var paths = $$("path", src).map(function (p) { return { d: p.getAttribute("d"), fill: p.getAttribute("fill") }; });
     var VB = src.getAttribute("viewBox").split(/\s+/).map(Number);
+    var frameGap = LITE ? 1000 / 40 : 0; // phones: ~40fps is plenty for this effect
 
     function build() {
       var rect = canvas.getBoundingClientRect();
+      if (Math.abs(rect.width - W) < 2 && n) return; // ignore mobile URL-bar height changes
       W = rect.width; H = rect.height;
-      canvas.width = W * DPR; canvas.height = H * DPR;
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       var mobile = W < 760;
       var size = mobile ? Math.min(W * .82, H * .36) : Math.min(W * .31, H * .62);
       var cx = mobile ? W / 2 : W * .785, cy = mobile ? H * .3 : H * .42;
       var scale = size / VB[2];
-      // rasterise the mark offscreen
       var off = document.createElement("canvas");
       var ow = Math.ceil(VB[2] * scale), oh = Math.ceil(VB[3] * scale);
       off.width = ow; off.height = oh;
-      var o = off.getContext("2d");
+      var o = off.getContext("2d", { willReadFrequently: true });
       o.scale(scale, scale); o.translate(-VB[0], -VB[1]);
       paths.forEach(function (p) { o.fillStyle = p.fill; o.fill(new Path2D(p.d)); });
       var data = o.getImageData(0, 0, ow, oh).data;
-      var gap = mobile ? 5 : Math.max(4, Math.round(size / 110));
-      var next = [];
-      for (var y = 0; y < oh; y += gap) {
-        for (var x = 0; x < ow; x += gap) {
-          var i = (y * ow + x) * 4;
-          if (data[i + 3] > 128) {
-            var g = data[i + 1] > data[i + 2]; // green-ish pixel
-            next.push({ tx: cx - ow / 2 + x, ty: cy - oh / 2 + y, c: g ? "126,211,33" : "255,255,255" });
-          }
-        }
+      var gap = mobile ? (LITE ? 6 : 5) : Math.max(LITE ? 6 : 4, Math.round(size / (LITE ? 85 : 110)));
+      var tx = [], ty = [], green = [];
+      for (var y = 0; y < oh; y += gap) for (var x = 0; x < ow; x += gap) {
+        var k = (y * ow + x) * 4;
+        if (data[k + 3] > 128) { tx.push(cx - ow / 2 + x); ty.push(cy - oh / 2 + y); green.push(data[k + 1] > data[k + 2]); }
       }
-      // reuse existing particles for smooth rebuilds
-      pts = next.map(function (n, k) {
-        var old = pts[k];
+      var oldX = X, oldY = Y, oldN = n;
+      n = tx.length;
+      X = new Float32Array(n); Y = new Float32Array(n); VX = new Float32Array(n); VY = new Float32Array(n);
+      TX = Float32Array.from(tx); TY = Float32Array.from(ty);
+      PH = new Float32Array(n); EX = new Float32Array(n); EY = new Float32Array(n); R = new Float32Array(n);
+      GREEN = []; WHITE = [];
+      for (var q = 0; q < n; q++) {
         var ang = Math.random() * Math.PI * 2, rad = Math.max(W, H) * (.6 + Math.random() * .6);
-        return {
-          x: old ? old.x : W / 2 + Math.cos(ang) * rad, y: old ? old.y : H / 2 + Math.sin(ang) * rad,
-          vx: 0, vy: 0, tx: n.tx, ty: n.ty, c: n.c,
-          r: Math.random() * 1.2 + (mobile ? .8 : 1),
-          ph: Math.random() * Math.PI * 2,
-          ex: (Math.random() - .5) * 2, ey: (Math.random() - .5) * 2 - .4
-        };
-      });
+        X[q] = q < oldN ? oldX[q] : W / 2 + Math.cos(ang) * rad;
+        Y[q] = q < oldN ? oldY[q] : H / 2 + Math.sin(ang) * rad;
+        PH[q] = Math.random() * 6.283; EX[q] = (Math.random() - .5) * 2; EY[q] = (Math.random() - .5) * 2 - .4;
+        R[q] = Math.random() * 1.2 + (mobile ? 1 : 1.1);
+        (green[q] ? GREEN : WHITE).push(q);
+      }
     }
 
     var start = performance.now();
-    function frame(now) {
-      if (!running) return;
-      requestAnimationFrame(frame);
-      var t = (now - t0) / 1000;
-      var arrive = clamp((now - start) / 2600, 0, 1);
-      ctx.clearRect(0, 0, W, H);
-      var spread = scrollP * scrollP * Math.max(W, H) * .9;
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        var tx = p.tx + Math.sin(t * 1.2 + p.ph) * 1.6 + p.ex * spread;
-        var ty = p.ty + Math.cos(t * 1.1 + p.ph) * 1.6 + p.ey * spread;
-        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (mouse.on && d2 < 14400) {
-          var f = (1 - d2 / 14400) * 6.5, d = Math.sqrt(d2) || 1;
-          p.vx += dx / d * f; p.vy += dy / d * f;
-        }
-        var k = .018 + arrive * .05;
-        p.vx += (tx - p.x) * k; p.vy += (ty - p.y) * k;
-        p.vx *= .82; p.vy *= .82;
-        p.x += p.vx; p.y += p.vy;
-        var sp = Math.min(1, Math.abs(p.vx) + Math.abs(p.vy));
-        ctx.fillStyle = "rgba(" + p.c + "," + (0.55 + sp * .45) * (1 - scrollP * .7) + ")";
-        ctx.fillRect(p.x, p.y, p.r + sp, p.r + sp);
-      }
+    // One path + one fill per colour, instead of a style change for every particle.
+    function draw(list, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (var j = 0; j < list.length; j++) { var q = list[j]; ctx.rect(X[q], Y[q], R[q], R[q]); }
+      ctx.fill();
     }
+    function frame(now) {
+      if (!running || !inView) return;
+      requestAnimationFrame(frame);
+      if (frameGap && last && now - last < frameGap) return;
+      var step = last ? Math.min(2.5, (now - last) / 16.7) : 1; last = now;
+      var t = (now - t0) / 1000, arrive = clamp((now - start) / 2600, 0, 1);
+      var spread = scrollP * scrollP * Math.max(W, H) * .9;
+      var k = Math.min(.25, (.018 + arrive * .05) * step), damp = Math.pow(.82, step);
+      var mo = mouse.on, mx = mouse.x, my = mouse.y;
+      for (var q = 0; q < n; q++) {
+        var tx = TX[q] + Math.sin(t * 1.2 + PH[q]) * 1.6 + EX[q] * spread;
+        var ty = TY[q] + Math.cos(t * 1.1 + PH[q]) * 1.6 + EY[q] * spread;
+        if (mo) {
+          var dx = X[q] - mx, dy = Y[q] - my, d2 = dx * dx + dy * dy;
+          if (d2 < 14400) { var f = (1 - d2 / 14400) * 6.5, d = Math.sqrt(d2) || 1; VX[q] += dx / d * f; VY[q] += dy / d * f; }
+        }
+        VX[q] = (VX[q] + (tx - X[q]) * k) * damp; VY[q] = (VY[q] + (ty - Y[q]) * k) * damp;
+        X[q] += VX[q]; Y[q] += VY[q];
+      }
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = .85 * (1 - scrollP * .7);
+      draw(WHITE, "#fff");
+      draw(GREEN, "#7ED321");
+    }
+    function resume() { if (running && inView) { last = 0; requestAnimationFrame(frame); } }
 
-    build();
-    requestAnimationFrame(frame);
+    // Start just after first paint so the page appears before the simulation spins up.
+    setTimeout(function () { build(); start = performance.now(); resume(); }, 120);
     var rt;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 250); }, { passive: true });
     var hero = canvas.closest(".hero");
-    hero.addEventListener("pointermove", function (e) { var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
-    hero.addEventListener("pointerleave", function () { mouse.on = false; });
-    window.ScrollTrigger.create({
-      trigger: hero, start: "top top", end: "bottom top",
-      onUpdate: function (s) { scrollP = s.progress; },
-      onToggle: function (s) { var was = running; running = s.isActive || s.progress < 1; if (running && !was) requestAnimationFrame(frame); }
-    });
-    document.addEventListener("visibilitychange", function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
+    if (FINE) {
+      hero.addEventListener("pointermove", function (e) { var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
+      hero.addEventListener("pointerleave", function () { mouse.on = false; });
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var was = inView; inView = es[0].isIntersecting; if (inView && !was) resume(); }).observe(hero);
+    window.ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", onUpdate: function (s) { scrollP = s.progress; } });
+    document.addEventListener("visibilitychange", function () { var was = running; running = !document.hidden; if (running && !was) resume(); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

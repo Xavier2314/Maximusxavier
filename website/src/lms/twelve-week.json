@@ -1,0 +1,183 @@
+{
+  "programmeName": "Common Foundation Programme (12 weeks)",
+  "timeLockWeeks": false,
+  "timeLockConfigurable": true,
+  "note": "Entry programme, not a replacement for the full schools. Learners with prior competence may demonstrate it and move to an appropriate level after assessment. Linked-course mapping is an assumption for admin to confirm.",
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "Welcome & Orientation",
+      "coreLearningAndEvidence": "Platform tour, expectations, baseline self-assessment and learning goals.",
+      "objectives": [
+        "Complete: Platform tour, expectations, baseline self-assessment and learning goals."
+      ],
+      "linkedCourseCodes": [
+        "BF-001"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 2,
+      "theme": "The Business Model",
+      "coreLearningAndEvidence": "Freelancing and network marketing overview; explain the two pathways.",
+      "objectives": [
+        "Complete: Freelancing and network marketing overview; explain the two pathways."
+      ],
+      "linkedCourseCodes": [
+        "BF-002",
+        "BF-003"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 3,
+      "theme": "Business & Product Literacy",
+      "coreLearningAndEvidence": "Company and product learning from approved sources; compensation-plan orientation.",
+      "objectives": [
+        "Complete: Company and product learning from approved sources; compensation-plan orientation."
+      ],
+      "linkedCourseCodes": [
+        "BF-004",
+        "BF-005",
+        "BF-006"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 4,
+      "theme": "Freelancing Foundations",
+      "coreLearningAndEvidence": "Freelancing models, skills and marketplace basics; choose a skill area.",
+      "objectives": [
+        "Complete: Freelancing models, skills and marketplace basics; choose a skill area."
+      ],
+      "linkedCourseCodes": [
+        "FD-101",
+        "FD-102",
+        "FD-103"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 5,
+      "theme": "Digital Productivity",
+      "coreLearningAndEvidence": "Professional online habits, file management and communication task.",
+      "objectives": [
+        "Complete: Professional online habits, file management and communication task."
+      ],
+      "linkedCourseCodes": [
+        "DT-201"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 6,
+      "theme": "Prospecting & Customer Understanding",
+      "coreLearningAndEvidence": "Ethical relationship building, needs discovery and practice conversations.",
+      "objectives": [
+        "Complete: Ethical relationship building, needs discovery and practice conversations."
+      ],
+      "linkedCourseCodes": [
+        "NM-304"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 7,
+      "theme": "Skill Practice I",
+      "coreLearningAndEvidence": "Begin the learner's selected practical skill assignment.",
+      "objectives": [
+        "Complete: Begin the learner's selected practical skill assignment."
+      ],
+      "linkedCourseCodes": [
+        "DT-211"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 8,
+      "theme": "Skill Practice II",
+      "coreLearningAndEvidence": "Continue the project; receive trainer or peer feedback.",
+      "objectives": [
+        "Complete: Continue the project; receive trainer or peer feedback."
+      ],
+      "linkedCourseCodes": [
+        "DT-211"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 9,
+      "theme": "Communication & Presentation",
+      "coreLearningAndEvidence": "Prepare a short service or product-education presentation.",
+      "objectives": [
+        "Complete: Prepare a short service or product-education presentation."
+      ],
+      "linkedCourseCodes": [
+        "NM-305",
+        "PD-605"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 10,
+      "theme": "Money & Business Basics",
+      "coreLearningAndEvidence": "Budgeting, costs, pricing concepts and basic record keeping.",
+      "objectives": [
+        "Complete: Budgeting, costs, pricing concepts and basic record keeping."
+      ],
+      "linkedCourseCodes": [
+        "MF-404",
+        "MF-405",
+        "MF-402"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 11,
+      "theme": "Personal Plan & Systems",
+      "coreLearningAndEvidence": "Create a weekly plan and one repeatable process or checklist.",
+      "objectives": [
+        "Complete: Create a weekly plan and one repeatable process or checklist."
+      ],
+      "linkedCourseCodes": [
+        "PD-603",
+        "BE-703"
+      ],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    },
+    {
+      "week": 12,
+      "theme": "Review & Next Pathway",
+      "coreLearningAndEvidence": "Present a mini-capstone, complete assessment and select the next school/level pathway.",
+      "objectives": [
+        "Complete: Present a mini-capstone, complete assessment and select the next school/level pathway."
+      ],
+      "linkedCourseCodes": [],
+      "linkedCoursesAreAssumption": true,
+      "tasks": [],
+      "requiresEvidence": true
+    }
+  ]
+}

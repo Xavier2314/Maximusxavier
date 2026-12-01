@@ -1,0 +1,54 @@
+{
+  "id": "default-rubric",
+  "name": "Default assessment rubric",
+  "proficiencyLevels": [
+    "Beginning",
+    "Developing",
+    "Competent",
+    "Strong"
+  ],
+  "criteria": [
+    {
+      "key": "understanding",
+      "name": "Understanding",
+      "descriptors": {
+        "Beginning": "Major gaps or misconceptions.",
+        "Developing": "Understands some concepts.",
+        "Competent": "Explains key concepts accurately.",
+        "Strong": "Explains and connects concepts clearly."
+      }
+    },
+    {
+      "key": "practical_execution",
+      "name": "Practical execution",
+      "descriptors": {
+        "Beginning": "Cannot yet complete task.",
+        "Developing": "Completes with substantial support.",
+        "Competent": "Completes task to stated standard.",
+        "Strong": "Completes reliably and explains decisions."
+      }
+    },
+    {
+      "key": "professionalism",
+      "name": "Professionalism",
+      "descriptors": {
+        "Beginning": "Misses key expectations.",
+        "Developing": "Inconsistent communication or records.",
+        "Competent": "Meets agreed standards.",
+        "Strong": "Consistently clear, reliable and thoughtful."
+      }
+    },
+    {
+      "key": "reflection",
+      "name": "Reflection",
+      "descriptors": {
+        "Beginning": "Does not identify improvements.",
+        "Developing": "Identifies general improvements.",
+        "Competent": "Identifies specific next steps.",
+        "Strong": "Uses feedback to make measurable improvements."
+      }
+    }
+  ],
+  "passingProficiency": "Competent",
+  "passingProficiencyConfigurable": true
+}
