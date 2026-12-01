@@ -118,6 +118,7 @@ const NAV = [
   { id: "community", href: "community.html", label: "Community" },
   { id: "events", href: "events.html", label: "Events" },
   { id: "leadership", href: "leadership.html", label: "Leadership" },
+  ...(site.learningUrl ? [{ id: "varsity", href: site.learningUrl, label: "Network Varsity" }] : []),
   { id: "contact", href: "contact.html", label: "Contact" },
 ];
 
@@ -140,7 +141,7 @@ function header(active) {
   <div class="nav__inner">
     <a class="nav__brand" href="index.html" aria-label="MAXIMUS home" data-magnetic="0.2">${logoSvg("horizontal", { label: "MAXIMUS" })}</a>
     <nav class="nav__links" aria-label="Primary">
-      ${links.slice(0, 6).map((n) => `<a href="${n.href}" class="nav__link${n.id === active ? " is-active" : ""}"${n.id === active ? ' aria-current="page"' : ""}><span data-text="${n.label}">${n.label}</span></a>`).join("")}
+      ${links.slice(0, 7).map((n) => `<a href="${n.href}" class="nav__link${n.id === active ? " is-active" : ""}"${n.id === active ? ' aria-current="page"' : ""}><span data-text="${n.label}">${n.label}</span></a>`).join("")}
     </nav>
     <a class="btn btn--sm btn--lime nav__cta" href="contact.html" data-magnetic><span>Join MAXIMUS</span>${icon("arrow-up-right")}</a>
     <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
